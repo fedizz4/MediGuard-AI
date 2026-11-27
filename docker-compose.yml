@@ -1,27 +1,50 @@
-version: '3.8'
 services:
   qdrant:
-    image: qdrant/qdrant:latest
-    container_name: mediguard-qdrant
-    ports:
-      - "6333:6333"
-    volumes:
-      - qdrant_storage:/qdrant/storage
+    image: qdrant/qdrant:v1.9.0
+    container_name: federateur_qdrant_dev
     restart: unless-stopped
-
-  postgres:
-    image: postgres:16-alpine
-    container_name: mediguard-postgres
-    environment:
-      POSTGRES_USER: mediguard_user
-      POSTGRES_PASSWORD: change_me
-      POSTGRES_DB: mediguard_db
     ports:
-      - "5432:5432"
+      - "${QDRANT_REST_PORT:-6333}:6333"
+      - "${QDRANT_GRPC_PORT:-6334}:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__ENABLE_STATIC_CONTENT=true
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && echo -e \"GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && cat <&3 | grep -q \"200 OK\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  db:
+    image: postgres:16-alpine
+    container_name: federateur_db_dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-appuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-supersecretdevpassword}
+      POSTGRES_DB: ${POSTGRES_DB:-federateur_dev}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    restart: unless-stopped
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-appuser} -d ${POSTGRES_DB:-federateur_dev}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  qdrant_storage:
+  qdrant_data:
+    driver: local
   postgres_data:
+    driver: local
+
+networks:
+  backend-net:
+    driver: bridge
