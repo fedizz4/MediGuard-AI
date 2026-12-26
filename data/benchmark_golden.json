@@ -1,0 +1,107 @@
+[
+  {
+    "id": "Q1",
+    "question": "Quel est le délai maximal pour la thrombolyse dans l'AVC ischémique aigu ?",
+    "context": "La thrombolyse par alteplase est indiquée dans les 4h30 suivant le début des symptômes de l'AVC ischémique, après exclusion des contre-indications par imagerie cérébrale.",
+    "ground_truth": "4h30",
+    "source_expected": "avc_thrombectomie.pdf"
+  },
+  {
+    "id": "Q2",
+    "question": "Quels examens biologiques sont urgents lors d'un AVC ?",
+    "context": "Le bilan biologique urgent comprend au minimum : hémogramme, CRP, ionogramme, glycémie, créatininémie, TP, TCA.",
+    "ground_truth": "hémogramme, CRP, ionogramme, glycémie, créatininémie, TP, TCA",
+    "source_expected": "avc_parcours.pdf"
+  },
+  {
+    "id": "Q3",
+    "question": "Quelle est la prise en charge de la maladie coronarienne stable ?",
+    "context": "La prise en charge associe le patient, le médecin généraliste et le cardiologue en ville, en service cardiologique ou en SSR spécialisé en réadaptation.",
+    "ground_truth": "prise en charge multidisciplinaire avec cardiologue et médecin généraliste",
+    "source_expected": "coronarienne.pdf"
+  },
+  {
+    "id": "Q4",
+    "question": "Quel est le diagnostic principal du patient PAT-1001 ?",
+    "context": "Compte-rendu d'hospitalisation pour AVC ischémique. Le patient présente des symptômes compatibles. Traitement initié.",
+    "ground_truth": "AVC ischémique",
+    "source_expected": "chunks.jsonl"
+  },
+  {
+    "id": "Q5",
+    "question": "Quand la thrombectomie mécanique est-elle indiquée en plus de la thrombolyse ?",
+    "context": "La thrombectomie mécanique est indiquée soit d'emblée en association avec la thrombolyse intraveineuse, soit en cas de contre-indication à la thrombolyse.",
+    "ground_truth": "en association avec la thrombolyse ou en cas de contre-indication",
+    "source_expected": "avc_thrombectomie.pdf"
+  },
+  {
+    "id": "Q6",
+    "question": "Quels sont les critères d'inclusion pour la thrombectomie mécanique ?",
+    "context": "La thrombectomie mécanique est indiquée pour les patients présentant une occlusion d'une artère cérébrale proximale, confirmée par angio-IRM ou angio-scanner.",
+    "ground_truth": "Occlusion d'une artère cérébrale proximale",
+    "source_expected": "avc_thrombectomie.pdf"
+  },
+  {
+    "id": "Q7",
+    "question": "Quel est le rôle du médecin généraliste dans la maladie coronarienne stable ?",
+    "context": "La prise en charge associe le patient, le médecin généraliste et le cardiologue en ville. Le médecin traitant assure le suivi au long cours et l'éducation thérapeutique.",
+    "ground_truth": "Le médecin généraliste coordonne la prise en charge en ville avec le cardiologue",
+    "source_expected": "coronarienne.pdf"
+  },
+  {
+    "id": "Q8",
+    "question": "Quelle est la principale contre-indication absolue à la thrombolyse dans l'AVC ?",
+    "context": "Les contre-indications absolues incluent un antécédent d'hémorragie intracrânienne, une chirurgie récente ou un trouble de l'hémostase non corrigé.",
+    "ground_truth": "Antécédent d'hémorragie intracrânienne",
+    "source_expected": "avc_thrombectomie.pdf"
+  },
+  {
+    "id": "Q9",
+    "question": "Quelles sont les allergies connues du patient PAT-1042 ?",
+    "context": "Compte-rendu patient PAT-1042. Allergies médicamenteuses documentées : Pénicilline et Aspirine. Réaction cutanée sévère rapportée en 2018.",
+    "ground_truth": "Pénicilline et Aspirine",
+    "source_expected": "chunks.jsonl"
+  },
+  {
+    "id": "Q10",
+    "question": "Quel est le délai recommandé pour réaliser un ECG devant une douleur thoracique aiguë ?",
+    "context": "Devant toute douleur thoracique aiguë évocatrice d'un syndrome coronarien aigu, un ECG 12 dérivations doit être réalisé dans les 10 minutes suivant le premier contact médical.",
+    "ground_truth": "Dans les 10 minutes",
+    "source_expected": "douleur_thoracique.pdf"
+  },
+  {
+    "id": "Q11",
+    "question": "Quel est le traitement de fond recommandé pour un patient diabétique de type 2 ?",
+    "context": "Le traitement de première intention du diabète de type 2 repose sur les mesures hygiéno-diététiques associées à la Metformine, sauf contre-indication rénale.",
+    "ground_truth": "Mesures hygiéno-diététiques et Metformine",
+    "source_expected": "diabete_has.pdf"
+  },
+  {
+    "id": "Q12",
+    "question": "Quelle est la pathologie chronique du patient PAT-1055 ?",
+    "context": "Dossier patient PAT-1055. Suivi pour asthme persistant modéré. Traitement de fond par corticoïdes inhalés. Pas d'exacerbation depuis 6 mois.",
+    "ground_truth": "Asthme persistant modéré",
+    "source_expected": "chunks.jsonl"
+  },
+  {
+    "id": "Q13",
+    "question": "À quelle fréquence faut-il dépister l'hypertension artérielle chez l'adulte ?",
+    "context": "La HAS recommande une mesure de la pression artérielle au moins une fois par an chez tout adulte âgé de plus de 18 ans, même asymptomatique.",
+    "ground_truth": "Au moins une fois par an",
+    "source_expected": "hta_has.pdf"
+  },
+  {
+    "id": "Q14",
+    "question": "Quel est le médicament habituel pris par le patient PAT-1012 ?",
+    "context": "Ordonnance patient PAT-1012. Traitement au long cours : Amlodipine 5mg pour hypertension, Atorvastatine 20mg pour dyslipidémie.",
+    "ground_truth": "Amlodipine et Atorvastatine",
+    "source_expected": "chunks.jsonl"
+  },
+  {
+    "id": "Q15",
+    "question": "Quels sont les signes d'alerte justifiant un appel au 15 lors d'un AVC ?",
+    "context": "Les signes d'alerte de l'AVC incluent une paralysie brutale d'un membre ou du visage, des troubles de la parole, une perte de vision ou un mal de tête inhabituel et violent.",
+    "ground_truth": "Paralysie brutale, troubles de la parole, perte de vision, mal de tête violent",
+    "source_expected": "avc_parcours.pdf"
+  }
+]

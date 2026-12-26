@@ -1,0 +1,8 @@
+{
+  "faithfulness": 0.9,
+  "answer_relevancy": 0.8614184668842982,
+  "context_recall": 1.0,
+  "llm_judge": "Ollama/mistral",
+  "embeddings": "BAAI/bge-m3",
+  "nb_questions": 5
+}

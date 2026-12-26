@@ -1,0 +1,48 @@
+{
+  "faithfulness": 0.2,
+  "answer_relevancy": 0.4866429328918457,
+  "context_recall": 0.2,
+  "latency_ms": 841.92307991907,
+  "details": [
+    {
+      "id": "Q1",
+      "question": "Quel est le délai maximal pour la thrombolyse dans l'AVC ischémique aigu ?",
+      "faithfulness": 0.0,
+      "answer_relevance": 0.3275609612464905,
+      "context_recall": 0.0,
+      "latency_ms": 2334.352399688214
+    },
+    {
+      "id": "Q2",
+      "question": "Quels examens biologiques sont urgents lors d'un AVC ?",
+      "faithfulness": 0.0,
+      "answer_relevance": 0.4843212366104126,
+      "context_recall": 0.0,
+      "latency_ms": 539.3862999044359
+    },
+    {
+      "id": "Q3",
+      "question": "Quelle est la prise en charge de la maladie coronarienne stable ?",
+      "faithfulness": 0.0,
+      "answer_relevance": 0.5856161117553711,
+      "context_recall": 0.0,
+      "latency_ms": 378.732199780643
+    },
+    {
+      "id": "Q4",
+      "question": "Quel est le diagnostic principal du patient PAT-1001 ?",
+      "faithfulness": 1.0,
+      "answer_relevance": 0.3612118363380432,
+      "context_recall": 1.0,
+      "latency_ms": 597.3090999759734
+    },
+    {
+      "id": "Q5",
+      "question": "Quand la thrombectomie mécanique est-elle indiquée en plus de la thrombolyse ?",
+      "faithfulness": 0.0,
+      "answer_relevance": 0.6745045185089111,
+      "context_recall": 0.0,
+      "latency_ms": 359.83540024608374
+    }
+  ]
+}

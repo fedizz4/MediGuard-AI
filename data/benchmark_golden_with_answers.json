@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q1",
+    "question": "Quel est le délai maximal pour la thrombolyse dans l'AVC ischémique aigu ?",
+    "context": "La thrombolyse par alteplase est indiquée dans les 4h30 suivant le début des symptômes de l'AVC ischémique, après exclusion des contre-indications par imagerie cérébrale.",
+    "ground_truth": "4h30",
+    "source_expected": "avc_thrombectomie.pdf",
+    "answer": "Le délai maximal pour la thrombolyse dans un AVC ischémique aigu est de 4 heures et demie suivant le début des symptômes, après exclusion des contre-indications par imagerie cérébrale."
+  },
+  {
+    "id": "Q2",
+    "question": "Quels examens biologiques sont urgents lors d'un AVC ?",
+    "context": "Le bilan biologique urgent comprend au minimum : hémogramme, CRP, ionogramme, glycémie, créatininémie, TP, TCA.",
+    "ground_truth": "hémogramme, CRP, ionogramme, glycémie, créatininémie, TP, TCA",
+    "source_expected": "avc_parcours.pdf",
+    "answer": "Les examens biologiques urgents lors d'un AVC comprennent au minimum un hémogramme, CRP, ionogramme, glycémie, créatininémie, TP et TCA."
+  },
+  {
+    "id": "Q3",
+    "question": "Quelle est la prise en charge de la maladie coronarienne stable ?",
+    "context": "La prise en charge associe le patient, le médecin généraliste et le cardiologue en ville, en service cardiologique ou en SSR spécialisé en réadaptation.",
+    "ground_truth": "prise en charge multidisciplinaire avec cardiologue et médecin généraliste",
+    "source_expected": "coronarienne.pdf",
+    "answer": "La prise en charge de la maladie coronarienne stable implique une collaboration étroite entre le patient, le médecin généraliste et le cardiologue. Cela peut se faire en ville, en service cardiologique ou en SSR spécialisé en réadaptation. Le but est d'optimiser la gestion de la maladie pour réduire les risques de complications et d'éviter les réadmissions hospitalières."
+  },
+  {
+    "id": "Q4",
+    "question": "Quel est le diagnostic principal du patient PAT-1001 ?",
+    "context": "Compte-rendu d'hospitalisation pour AVC ischémique. Le patient présente des symptômes compatibles. Traitement initié.",
+    "ground_truth": "AVC ischémique",
+    "source_expected": "chunks.jsonl",
+    "answer": "Le diagnostic principal du patient PAT-1001 est une crise d'accès veineux coronaire (AVC ischémique)."
+  },
+  {
+    "id": "Q5",
+    "question": "Quand la thrombectomie mécanique est-elle indiquée en plus de la thrombolyse ?",
+    "context": "La thrombectomie mécanique est indiquée soit d'emblée en association avec la thrombolyse intraveineuse, soit en cas de contre-indication à la thrombolyse.",
+    "ground_truth": "en association avec la thrombolyse ou en cas de contre-indication",
+    "source_expected": "avc_thrombectomie.pdf",
+    "answer": "La thrombectomie mécanique est indiquée soit d'emblée en association avec la thrombolyse intraveineuse, ou en cas de contre-indication à la thrombolyse. Cela signifie qu'elle peut être utilisée en plus de la thrombolyse lorsque celle-ci est contre-indiquée, par exemple en cas de hémorragie antérieure intracérébrale ou de tumeur intracérébrale."
+  }
+]
