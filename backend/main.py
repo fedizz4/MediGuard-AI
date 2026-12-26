@@ -2,6 +2,8 @@
 FastAPI Production Server - MediGuard AI
 VRAI pipeline RAG : Qdrant + BM25 + RRF + Cross-Encoder + Ollama Mistral
 """
+import queue
+import threading
 import asyncio
 import json
 import sys
@@ -168,6 +170,7 @@ async def generate_rag_stream(payload: QueryRequest) -> AsyncGenerator[str, None
 
     prompt = f"""Tu es MediGuard AI, un assistant médical expert.
 Réponds UNIQUEMENT avec les informations des contextes médicaux fournis ci-dessous.
+NE cite PAS de numéros de section ou de page (tu n'y as pas accès).
 Si l'information n'est pas dans le contexte, dis "Je n'ai pas cette information dans ma base de connaissances médicales."
 
 Contextes médicaux :
@@ -175,18 +178,35 @@ Contextes médicaux :
 
 Question du médecin : {payload.prompt}
 
-Réponse médicale précise et sourcée :"""
+Réponse médicale précise :"""
 
-    # Streaming token par token depuis Ollama
+    # 🔧 FIX THREAD-SAFE : Streaming Ollama dans un thread séparé
+    # (évite de bloquer l'event loop async de FastAPI)
+    def _sync_stream_llm(prompt_text, result_queue):
+        try:
+            for chunk in llm_generator.stream(prompt_text):
+                result_queue.put(chunk.content)
+        except Exception as e:
+            result_queue.put(f"__ERROR__:{str(e)}")
+        finally:
+            result_queue.put(None)
+
+    # Lancer le LLM dans un thread séparé
+    q = queue.Queue()
+    t = threading.Thread(target=_sync_stream_llm, args=(prompt, q), daemon=True)
+    t.start()
+
+    # Récupérer les tokens au fur et à mesure sans bloquer FastAPI
     full_response = ""
-    try:
-        async for chunk in llm_generator.astream(prompt):
-            token_content = chunk.content if hasattr(chunk, 'content') else str(chunk)
-            full_response += token_content
-            yield json.dumps({"type": "token", "content": token_content})
-    except Exception as e:
-        yield json.dumps({"type": "error", "message": f"Erreur LLM: {str(e)}"})
-        return
+    while True:
+        token_content = await asyncio.get_event_loop().run_in_executor(None, q.get)
+        if token_content is None:
+            break
+        if token_content.startswith("__ERROR__:"):
+            yield json.dumps({"type": "error", "message": token_content.replace("__ERROR__:", "")})
+            break
+        full_response += token_content
+        yield json.dumps({"type": "token", "content": token_content})
 
     # Étape 4 : Sauvegarde en PostgreSQL
     try:
