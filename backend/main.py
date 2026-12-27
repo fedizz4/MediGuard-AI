@@ -2,6 +2,7 @@
 FastAPI Production Server - MediGuard AI
 VRAI pipeline RAG : Qdrant + BM25 + RRF + Cross-Encoder + Ollama Mistral
 """
+
 import queue
 import threading
 import asyncio
@@ -72,7 +73,7 @@ app = FastAPI(
     title="MediGuard AI - API Médicale",
     description="VRAI RAG Hybride : Dense (Qdrant) + Sparse (BM25) + RRF + Cross-Encoder + Ollama",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -88,11 +89,7 @@ app.add_middleware(
 async def health_check():
     return HealthCheckResponse(
         status="healthy",
-        services={
-            "postgresql": True,
-            "qdrant": rag_engine is not None,
-            "ollama_llm": llm_generator is not None
-        }
+        services={"postgresql": True, "qdrant": rag_engine is not None, "ollama_llm": llm_generator is not None},
     )
 
 
@@ -103,11 +100,13 @@ async def generate_rag_stream(payload: QueryRequest) -> AsyncGenerator[str, None
     start_time = time.perf_counter()
 
     # Étape 1 : Recherche hybride VRAIE
-    yield json.dumps({
-        "type": "status",
-        "step": "retrieval",
-        "message": "Recherche hybride Qdrant (dense) + BM25 (sparse) en cours..."
-    })
+    yield json.dumps(
+        {
+            "type": "status",
+            "step": "retrieval",
+            "message": "Recherche hybride Qdrant (dense) + BM25 (sparse) en cours...",
+        }
+    )
     await asyncio.sleep(0.05)
 
     if rag_engine is None:
@@ -116,10 +115,7 @@ async def generate_rag_stream(payload: QueryRequest) -> AsyncGenerator[str, None
 
     # Appel du VRAI moteur RAG (Dense + Sparse + RRF + Cross-Encoder)
     try:
-        _, results = rag_engine.search_hybrid_and_rerank(
-            payload.prompt,
-            final_top_k=payload.top_k
-        )
+        _, results = rag_engine.search_hybrid_and_rerank(payload.prompt, final_top_k=payload.top_k)
     except Exception as e:
         yield json.dumps({"type": "error", "message": f"Erreur RAG: {str(e)}"})
         return
@@ -129,40 +125,36 @@ async def generate_rag_stream(payload: QueryRequest) -> AsyncGenerator[str, None
         return
 
     # Étape 2 : Sources réelles
-    yield json.dumps({
-        "type": "status",
-        "step": "reranking",
-        "message": f"Reranking Cross-Encoder terminé : {len(results)} chunks retenus"
-    })
+    yield json.dumps(
+        {
+            "type": "status",
+            "step": "reranking",
+            "message": f"Reranking Cross-Encoder terminé : {len(results)} chunks retenus",
+        }
+    )
     await asyncio.sleep(0.05)
 
     citations = []
     context_text = ""
     for i, res in enumerate(results):
-        citations.append(ChunkCitation(
-            chunk_id=res.get("doc_id", f"chunk_{i}"),
-            document_id=res.get("source", "unknown"),
-            score=min(res.get("score_cross", 0.0) / 10.0, 1.0),
-            content_snippet=res.get("content", "")[:500],
-            metadata={
-                "source_type": res.get("source_type", ""),
-                "score_cross": res.get("score_cross", 0.0)
-            }
-        ))
-        context_text += f"[Source {i+1}: {res.get('source', 'unknown')}]\n{res.get('content', '')}\n\n"
+        citations.append(
+            ChunkCitation(
+                chunk_id=res.get("doc_id", f"chunk_{i}"),
+                document_id=res.get("source", "unknown"),
+                score=min(res.get("score_cross", 0.0) / 10.0, 1.0),
+                content_snippet=res.get("content", "")[:500],
+                metadata={"source_type": res.get("source_type", ""), "score_cross": res.get("score_cross", 0.0)},
+            )
+        )
+        context_text += f"[Source {i + 1}: {res.get('source', 'unknown')}]\n{res.get('content', '')}\n\n"
 
-    yield json.dumps({
-        "type": "sources",
-        "citations": [c.model_dump() for c in citations]
-    })
+    yield json.dumps({"type": "sources", "citations": [c.model_dump() for c in citations]})
     await asyncio.sleep(0.05)
 
     # Étape 3 : Génération Ollama avec le VRAI contexte
-    yield json.dumps({
-        "type": "status",
-        "step": "generation",
-        "message": "Génération par Ollama/Mistral-7B en streaming..."
-    })
+    yield json.dumps(
+        {"type": "status", "step": "generation", "message": "Génération par Ollama/Mistral-7B en streaming..."}
+    )
 
     if llm_generator is None:
         yield json.dumps({"type": "error", "message": "LLM Ollama non disponible"})
@@ -192,7 +184,7 @@ Réponse médicale précise :"""
             result_queue.put(None)
 
     # Lancer le LLM dans un thread séparé
-    q = queue.Queue()
+    q: queue.Queue[str] = queue.Queue()
     t = threading.Thread(target=_sync_stream_llm, args=(prompt, q), daemon=True)
     t.start()
 
@@ -215,16 +207,12 @@ Réponse médicale précise :"""
             chat_session = ChatSessionModel(id=session_id, title=payload.prompt[:50])
             session.add(chat_session)
 
-            user_msg = ChatMessageModel(
-                session_id=session_id,
-                role="user",
-                content=payload.prompt
-            )
+            user_msg = ChatMessageModel(session_id=session_id, role="user", content=payload.prompt)
             assistant_msg = ChatMessageModel(
                 session_id=session_id,
                 role="assistant",
                 content=full_response,
-                citations_data=[c.model_dump() for c in citations]
+                citations_data=[c.model_dump() for c in citations],
             )
             session.add(user_msg)
             session.add(assistant_msg)
@@ -234,24 +222,25 @@ Réponse médicale précise :"""
 
     # Étape 5 : Fin
     elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
-    yield json.dumps({
-        "type": "done",
-        "session_id": payload.session_id,
-        "total_latency_ms": elapsed_ms,
-        "citations_count": len(citations)
-    })
+    yield json.dumps(
+        {
+            "type": "done",
+            "session_id": payload.session_id,
+            "total_latency_ms": elapsed_ms,
+            "citations_count": len(citations),
+        }
+    )
 
 
 @app.post("/api/v1/chat/stream", tags=["RAG Serving"])
 async def chat_stream(payload: QueryRequest):
     """Endpoint SSE streaming avec VRAI RAG + Ollama."""
+
     async def event_publisher():
         async for chunk in generate_rag_stream(payload):
             yield {"data": chunk}
-    return EventSourceResponse(
-        event_publisher(),
-        media_type="text/event-stream"
-    )
+
+    return EventSourceResponse(event_publisher(), media_type="text/event-stream")
 
 
 @app.post("/api/v1/chat/sync", response_model=QueryResponse, tags=["RAG Serving"])
@@ -275,10 +264,11 @@ async def chat_sync(payload: QueryRequest):
         query=payload.prompt,
         response="".join(tokens).strip(),
         citations=citations,
-        latency_ms=elapsed_ms
+        latency_ms=elapsed_ms,
     )
 
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "MediGuard AI - Assistant Médical RAG",
-  description: "Moteur Hybride Qdrant + BM25 & Reranker Cross-Encoder",
+  description: "Pipeline RAG Hybride : Qdrant + BM25 + Cross-Encoder + Ollama/Mistral pour l'aide à la décision médicale",
 };
 
 export default function RootLayout({

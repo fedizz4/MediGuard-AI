@@ -47,8 +47,8 @@ export const ChatWindow: React.FC = () => {
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-base font-bold text-slate-900">RAG Enterprise Assistant</h1>
-            <p className="text-xs text-slate-500 font-medium">Moteur Hybride Qdrant + BM25 & Reranker Cross-Encoder</p>
+            <h1 className="text-base font-bold text-slate-900">MediGuard AI — Assistant Médical</h1>
+            <p className="text-xs text-slate-500 font-medium">Pipeline RAG Hybride : Qdrant + BM25 + Cross-Encoder + Ollama/Mistral</p>
           </div>
         </div>
 
@@ -66,9 +66,9 @@ export const ChatWindow: React.FC = () => {
             <div className="my-20 flex flex-col items-center justify-center text-center">
               <div className="rounded-2xl bg-blue-50 p-6 shadow-inner">
                 <Sparkles className="h-10 w-10 text-blue-600 mb-2 mx-auto" />
-                <h2 className="text-lg font-bold text-slate-900">Posez une question métier complexe</h2>
+                <h2 className="text-lg font-bold text-slate-900">Posez une question médicale</h2>
                 <p className="mt-1 max-w-md text-xs text-slate-500 leading-relaxed">
-                  L'assistant interroge votre corpus vectoriel, applique un reranking précis et cite ses sources transparentes.
+                 MediGuard AI interroge les protocoles HAS et dossiers patients, applique un reranking Cross-Encoder et cite ses sources médicales transparentes.
                 </p>
               </div>
             </div>
@@ -148,8 +148,7 @@ export const ChatWindow: React.FC = () => {
             value={inputPrompt}
             onChange={(e) => setInputPrompt(e.target.value)}
             disabled={isStreaming}
-            placeholder="Posez votre question sur la documentation..."
-            className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
+            placeholder="Posez votre question médicale (ex: protocole AVC, thrombolyse, bilan biologique)..."            className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:bg-slate-100"
           />
 
           {isStreaming ? (

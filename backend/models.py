@@ -1,6 +1,7 @@
 """
 SQLAlchemy 2.0 Declarative Relational Models for Chat History and RAG Citations.
 """
+
 from datetime import datetime
 from uuid import uuid4
 from sqlalchemy import String, Text, Float, DateTime, ForeignKey, JSON
@@ -10,6 +11,7 @@ from database import Base
 
 class ChatSessionModel(Base):
     """Stores user conversations and high-level metadata."""
+
     __tablename__ = "chat_sessions"
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: str(uuid4()))
     title: Mapped[str] = mapped_column(String(255), nullable=True)
@@ -20,12 +22,13 @@ class ChatSessionModel(Base):
         "ChatMessageModel",
         back_populates="session",
         cascade="all, delete-orphan",
-        order_by="ChatMessageModel.created_at"
+        order_by="ChatMessageModel.created_at",
     )
 
 
 class ChatMessageModel(Base):
     """Stores individual message exchanges (user query + assistant response)."""
+
     __tablename__ = "chat_messages"
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: str(uuid4()))
     session_id: Mapped[str] = mapped_column(String(64), ForeignKey("chat_sessions.id", ondelete="CASCADE"), index=True)
